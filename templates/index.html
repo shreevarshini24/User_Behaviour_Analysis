@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebAnalyzer - User Behavior Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background: #f5f6fa;
+        }
+
+        
+        .topbar {
+            width: 100%;
+            background: #0b1c39;
+            color: white;
+            padding: 8px 40px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        
+        .navbar {
+            width: 100%;
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar h2 {
+            color: #0b1c39;
+        }
+
+        .nav-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ff7a00;
+        }
+
+        
+        .hero {
+            width: 100%;
+            height: 90vh;
+
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(11,28,57,0.7)),
+            url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .form-box input {
+            padding: 12px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-box button {
+            padding: 12px 20px;
+            background: #ff7a00;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .form-box button:hover {
+            background: #e56b00;
+        }
+
+        
+        .history {
+            width: 100%;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .history h2 {
+            margin-bottom: 20px;
+        }
+
+        .history ul {
+            list-style: none;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .history li {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+        }
+
+        
+        .features {
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .features h2 {
+            margin-bottom: 40px;
+            color: #0b1c39;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 25px;
+            width: 250px;
+            border-radius: 10px;
+            transition: 0.3s;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        
+        .footer {
+            width: 100%;
+            background: #0b1c39;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .form-box {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div class="topbar">
+    <p>📍 Web Analytics Platform</p>
+    <p>📧 support@webanalyzer.com</p>
+</div>
+
+
+<div class="navbar">
+    <h2>WebAnalyzer</h2>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Features</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+
+<div class="hero">
+    <h1>Analyze Website Behavior</h1>
+    <p>Track user activity, links, images & popularity instantly</p>
+
+    <div class="form-box">
+        <form action="/analyze" method="POST">
+            <input type="text" name="url" placeholder="Enter website URL (https://...)" required>
+            <button type="submit">Analyze</button>
+        </form>
+    </div>
+</div>
+
+
+<div class="history">
+    <h2>🔍 Recent Searches</h2>
+
+    <ul>
+        {% for item in history %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+<div class="features">
+    <h2>Our Features</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📊 Analytics</h3>
+            <p>Track visits and analyze user activity in real-time</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Website Data</h3>
+            <p>Extract links, images and metadata instantly</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Fast Results</h3>
+            <p>Get insights within seconds with optimized processing</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="footer">
+    <p>© 2026 WebAnalyzer | Live User Behavior Analysis Project</p>
+</div>
+
+</body>
+</html>
